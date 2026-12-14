@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERSONAL PORTAL — 個人品牌入口</title>
+    <meta name="description" content="一個簡潔、專業且容易客製化的個人品牌入口網站學生範本。">
+    
+    <!-- Google Fonts: Inter & Noto Sans TC for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================================================
+           DARK COLOR SYSTEM & DESIGN VARIABLES
+           ================================================== */
+        :root {
+            --bg-card: rgba(17, 17, 22, 0.65); /* 增強透明度讓動態星空更明顯 */
+            --bg-translucent: rgba(10, 10, 15, 0.85);
+            --text-pri: #FFFFFF;
+            --text-sec: #E5E5E5;
+            --text-mute: #A3A3A3;
+            --border-subtle: rgba(255, 255, 255, 0.12);
+            --border-strong: rgba(255, 255, 255, 0.25);
+            --font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+
+        /* ==================================================
+           GLOBAL RESET
+           ================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ==================================================
+           DYNAMIC BACKGROUND (動態星雲與視差星空)
+           ================================================== */
+        body {
+            font-family: var(--font-family);
+            /* 動態呼吸感漸層底色 */
+            background: linear-gradient(-45deg, #090a0f, #151a28, #0a0510, #160b1c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-pri);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 第一層：較大、較亮的星星 (移動較快，營造前景感) */
+        .stars-layer-1 {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 15% 25%, #ffffff 100%, transparent),
+                radial-gradient(1px 1px at 75% 15%, rgba(255, 255, 255, 0.9) 100%, transparent),
+                radial-gradient(2px 2px at 50% 85%, rgba(255, 215, 0, 0.7) 100%, transparent); /* 微黃色星星 */
+            background-size: 150px 150px;
+            animation: driftStarsUp 30s linear infinite;
+        }
+
+        /* 第二層：較小、較暗的星星 (移動較慢，營造深邃後景感) */
+        .stars-layer-2 {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 35% 55%, rgba(255, 255, 255, 0.5) 100%, transparent),
+                radial-gradient(1.5px 1.5px at 85% 75%, rgba(255, 255, 255, 0.4) 100%, transparent),
+                radial-gradient(1px 1px at 25% 80%, rgba(255, 255, 255, 0.3) 100%, transparent),
+                radial-gradient(1px 1px at 90% 10%, rgba(255, 255, 255, 0.4) 100%, transparent);
+            background-size: 200px 200px;
+            animation: driftStarsUp 60s linear infinite;
+        }
+
+        /* 星星往上漂浮的動畫 */
+        @keyframes driftStarsUp {
+            from { background-position: 0 0; }
+            to { background-position: 0 -600px; }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ==================================================
+           DYNAMIC STAR CURSOR (動態星星滑鼠特效)
+           ================================================== */
+        @media (hover: hover) and (pointer: fine) {
+            body, a, button, input, textarea, .tab-btn {
+                cursor: none !important;
+            }
+        }
+
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            color: #FFFFFF;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+            transition: transform 0.15s ease-out, color 0.15s ease;
+        }
+
+        .custom-cursor.hovering {
+            transform: translate(-50%, -50%) scale(1.5) rotate(45deg);
+            color: #FFD700;
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.9));
+        }
+
+        .star-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            color: #FFFFFF;
+            animation: starFall 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes starFall {
+            0% { 
+                opacity: 0.9; 
+                transform: translate(-50%, -50%) scale(1) rotate(0deg); 
+            }
+            100% { 
+                opacity: 0; 
+                transform: translate(-50%, 40px) scale(0) rotate(180deg); 
+            }
+        }
+
+        @media (hover: none) {
+            .custom-cursor, .star-trail {
+                display: none !important;
+            }
+        }
+
+        /* ==================================================
+           LAYOUT
+           ================================================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 48px;
+        }
+
+        .header-brand {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .header-meta {
+            font-size: 0.75rem;
+            color: var(--text-mute);
+            letter-spacing: 0.1em;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 64px;
+            padding-bottom: 80px;
+        }
+
+        /* ==================================================
+           PROFILE PANEL (LEFT)
+           ================================================== */
+        .profile-panel {
+            position: sticky;
+            top: 48px;
+        }
+
+        .profile-logo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-strong);
+            margin-bottom: 24px;
+            background-color: #111;
+        }
+
+        .profile-name-en {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .profile-name-ch {
+            font-size: 1rem;
+            color: var(--text-sec);
+            margin-bottom: 8px;
+        }
+
+        .profile-location {
+            font-size: 0.85rem;
+            color: var(--text-mute);
+            margin-bottom: 24px;
+        }
+
+        .profile-bio {
+            font-size: 0.95rem;
+            color: var(--text-sec);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .profile-quote {
+            font-size: 0.9rem;
+            color: var(--text-mute);
+            font-style: italic;
+            padding-left: 16px;
+            border-left: 2px solid var(--border-strong);
+            margin-bottom: 32px;
+        }
+
+        .profile-email {
+            display: inline-block;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            background-color: var(--text-pri);
+            color: #000000;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .profile-email:hover {
+            background-color: var(--text-sec);
+        }
+
+        /* ==================================================
+           CONTENT PANEL (RIGHT) & TABS
+           ================================================== */
+        .tab-nav {
+            display: flex;
+            gap: 32px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 32px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-mute);
+            font-size: 1rem;
+            font-family: inherit;
+            padding: 12px 0;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--text-pri);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-pri);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* ==================================================
+           SOCIAL CARDS
+           ================================================== */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .social-card {
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            background-color: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .social-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .social-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Logo 與文字的間距 */
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .social-desc {
+            font-size: 0.85rem;
+            color: var(--text-mute);
+        }
+
+        /* ==================================================
+           GUESTBOOK
+           ================================================== */
+        .gb-form {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 24px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+
+        .gb-input-group {
+            margin-bottom: 16px;
+        }
+
+        .gb-label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-sec);
+            margin-bottom: 8px;
+        }
+
+        .gb-input, .gb-textarea {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-pri);
+            font-family: inherit;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        .gb-input:focus, .gb-textarea:focus {
+            outline: none;
+            border-color: var(--border-strong);
+        }
+
+        .gb-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .gb-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gb-count {
+            font-size: 0.8rem;
+            color: var(--text-mute);
+        }
+
+        .gb-submit {
+            background-color: var(--text-pri);
+            color: #000000;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: background-color 0.2s ease;
+        }
+
+        .gb-submit:hover {
+            background-color: var(--text-sec);
+        }
+
+        .gb-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .gb-item {
+            background-color: transparent;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 0;
+            position: relative;
+        }
+
+        .gb-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .gb-item-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .gb-item-date {
+            font-size: 0.8rem;
+            color: var(--text-mute);
+        }
+
+        .gb-item-content {
+            font-size: 0.9rem;
+            color: var(--text-sec);
+            word-break: break-all;
+        }
+
+        .gb-delete {
+            background: none;
+            border: none;
+            color: var(--text-mute);
+            font-size: 0.8rem;
+            margin-top: 12px;
+            text-decoration: underline;
+        }
+
+        .gb-empty {
+            text-align: center;
+            color: var(--text-mute);
+            padding: 40px 0;
+            font-size: 0.95rem;
+        }
+
+        /* ==================================================
+           ABOUT SECTION
+           ================================================== */
+        .about-section {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .about-heading {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-pri);
+        }
+
+        .about-text {
+            color: var(--text-sec);
+            margin-bottom: 32px;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 24px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            color: var(--text-mute);
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            font-size: 0.95rem;
+            color: var(--text-pri);
+            font-weight: 500;
+        }
+
+        /* ==================================================
+           LINE MODAL
+           ================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-translucent);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background-color: #111;
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 32px;
+            width: 90%;
+            max-width: 320px;
+            text-align: center;
+            word-wrap: break-word;
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .modal-qr {
+            width: 160px;
+            height: 160px;
+            background-color: #222;
+            margin: 0 auto 24px auto;
+            border-radius: 8px;
+            object-fit: contain;
+            border: 1px solid var(--border-strong);
+        }
+
+        .modal-id-label {
+            font-size: 0.8rem;
+            color: var(--text-mute);
+            margin-bottom: 4px;
+        }
+
+        .modal-id-value {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            color: var(--text-sec);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary, .btn-secondary {
+            flex: 1;
+            padding: 10px 0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--text-pri);
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-sec);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* ==================================================
+           RESPONSIVE DESIGN
+           ================================================== */
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .profile-panel {
+                position: relative;
+                top: 0;
+            }
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 兩層動態視差星空 -->
+    <div class="stars-layer-1"></div>
+    <div class="stars-layer-2"></div>
+
+    <!-- ==================================================
+         JAVASCRIPT DATA CONFIGURATION (您的個人資料)
+         ================================================== -->
+    <script>
+        const STUDENT_CONFIG = {
+            // 基本資料
+            name: "CHEN MING JUN",
+            chineseName: "陳銘俊",
+            brand: "個人數位名片",
+            location: "台中市，台灣",
+            email: "txock1214@gmail.com",
+            
+            // 圖片資產 (Logo 已經更新為指定網址)
+            logo: "https://cdn.phototourl.com/member/2026-11-02-cc76d23a-14a5-4a2d-abbc-6d12b8e68572.png",
+            lineQrCode: "assets/images/line-qr-placeholder.png",
+            
+            // 社群連結
+            instagram: "https://www.instagram.com/mj._7326?cplk=Z3FyYTdlZzZuOTZ2&utm_source=qr",
+            facebook: "https://www.facebook.com/share/1C8EcMWwpp/?mibextid=wwXIfr",
+            threads: "https://www.threads.com/@mj._7326?igshid=NTc4MTIwNjQ2YQ==",
+            lineId: "https://line.me/ti/p/OTWApZ-n_Y", 
+            
+            // 個人簡介與設計理念 (信箱已加入，且支援換行顯示)
+            bio: "請在這裡輸入您的個人簡介、專業背景與品牌理念。保持簡潔專業，讓人一眼記住您。\n\n聯絡信箱：txock1214@gmail.com",
+            quote: "「人心中仍須保有混沌，才能誕生一顆會跳舞的星。」— Nietzsche",
+            
+            // 關於我區域的補充資訊
+            aboutHeading1: "個人簡介 & 設計理念",
+            aboutText1: "你好！這是一個個人品牌入口網站範本。\n\n您可以在這裡介紹自己的背景、專業、設計理念、興趣或個人品牌故事。",
+            aboutHeading2: "關於個人 Logo 識別",
+            aboutText2: "介紹您的 Logo 如何結合個人姓名、品牌理念、設計風格或象徵元素。",
+            
+            // 關於我的 Meta 標籤
+            metaStyle: "極簡 / 現代 / 個人品牌",
+            metaField: "請輸入您的專業領域",
+            metaContact: "Email / Social Media"
+        };
+    </script>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-brand" id="ui-brand">個人數位名片</div>
+            <div class="header-meta">PERSONAL PORTAL / 2026</div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Profile Panel -->
+            <aside class="profile-panel">
+                <img id="ui-logo" src="" alt="Profile Logo" class="profile-logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSIjMjIyIi8+PC9zdmc+'">
+                <h1 class="profile-name-en" id="ui-name-en">英文姓名</h1>
+                <h2 class="profile-name-ch" id="ui-name-ch">中文姓名</h2>
+                <div class="profile-location" id="ui-location">所在地</div>
+                <p class="profile-bio" id="ui-bio">個人簡介</p>
+                <div class="profile-quote" id="ui-quote">引用名言</div>
+                <a href="#" class="profile-email" id="ui-email">發送 Email</a>
+            </aside>
+
+            <!-- Right Content Area -->
+            <section class="content-panel">
+                
+                <!-- Tabs Navigation -->
+                <nav class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab('tab-social')">社群連結</button>
+                    <button class="tab-btn" onclick="switchTab('tab-guestbook')">留言板</button>
+                    <button class="tab-btn" onclick="switchTab('tab-about')">關於我</button>
+                </nav>
+
+                <!-- TAB 1: 社群連結 -->
+                <div id="tab-social" class="tab-panel active">
+                    <div class="social-grid">
+                        <a id="link-instagram" href="#" target="_blank" class="social-card">
+                            <div class="social-title">
+                                <svg class="social-icon" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                                </svg>
+                                Instagram
+                            </div>
+                            <div class="social-desc">分享生活、攝影與創作內容。</div>
+                        </a>
+                        <a id="link-facebook" href="#" target="_blank" class="social-card">
+                            <div class="social-title">
+                                <svg class="social-icon" viewBox="0 0 24 24">
+                                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                                Facebook
+                            </div>
+                            <div class="social-desc">文章、近況與社群分享。</div>
+                        </a>
+                        <a id="link-threads" href="#" target="_blank" class="social-card">
+                            <div class="social-title">
+                                <svg class="social-icon" viewBox="0 0 192 192">
+                                    <path d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.0476C101.047 97.8663 102.995 97.7376 104.915 97.6516C104.42 110.158 103.056 120.354 98.4405 129.507Z"/>
+                                </svg>
+                                Threads
+                            </div>
+                            <div class="social-desc">日常想法與社群互動。</div>
+                        </a>
+                        <a href="javascript:void(0)" onclick="openLineModal()" class="social-card">
+                            <div class="social-title">
+                                <svg class="social-icon" viewBox="0 0 24 24">
+                                    <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 3.996 8.948 9.549 9.615.39.08.922.253 1.061.58.125.293.082.753.038 1.055-.008.064-.108.666-.134.807-.044.24-.216 1.04.945.549 1.162-.489 6.273-3.692 8.647-6.388C22.617 14.28 24 12.392 24 10.304zM7.553 13.064c0 .248-.201.448-.448.448H4.448a.449.449 0 0 1-.448-.448V7.556c0-.247.201-.448.448-.448h.896c.248 0 .448.201.448.448v4.164h1.312c.248 0 .448.201.448.448v.896zm2.846 0c0 .248-.201.448-.448.448H9.055a.449.449 0 0 1-.448-.448V7.556c0-.247.201-.448.448-.448h.896c.248 0 .448.201.448.448v5.508zm5.559 0c0 .248-.201.448-.448.448h-1.849a.448.448 0 0 1-.365-.194l-2.148-3.081v2.827c0 .248-.201.448-.448.448h-.896a.448.448 0 0 1-.448-.448V7.556c0-.247.201-.448.448-.448h1.849c.153 0 .296.079.365.194l2.149 3.082V7.556c0-.247.201-.448.448-.448h.896c.247 0 .448.201.448.448v5.508zm4.331-3.715c0 .248-.201.448-.448.448h-1.312v.901h1.312c.248 0 .448.201.448.448v.896c0 .248-.201.448-.448.448H17.22a.448.448 0 0 1-.448-.448V7.556c0-.247.201-.448.448-.448h2.659c.248 0 .448.201.448.448v.896c0 .248-.201.448-.448.448h-1.312v.901h1.312c.247 0 .448.201.448.449v.895z"/>
+                                </svg>
+                                LINE
+                            </div>
+                            <div class="social-desc">透過 LINE 聯絡。</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TAB 2: 留言板 -->
+                <div id="tab-guestbook" class="tab-panel">
+                    <div class="gb-form">
+                        <h3 class="about-heading" style="margin-bottom: 24px; font-size: 1.1rem;">訪客留言板</h3>
+                        <div class="gb-input-group">
+                            <label class="gb-label">姓名</label>
+                            <input type="text" id="gb-name" class="gb-input" placeholder="請輸入您的姓名" maxlength="30">
+                        </div>
+                        <div class="gb-input-group">
+                            <label class="gb-label">留言內容</label>
+                            <textarea id="gb-message" class="gb-textarea" placeholder="說點什麼吧..." maxlength="150" oninput="updateCharCount()"></textarea>
+                        </div>
+                        <div class="gb-footer">
+                            <span class="gb-count" id="gb-count">0 / 150</span>
+                            <button class="gb-submit" onclick="submitGuestbook()">送出留言</button>
+                        </div>
+                    </div>
+                    <div id="gb-list" class="gb-list">
+                        <!-- 留言項目會自動產生在這裡 -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: 關於我 -->
+                <div id="tab-about" class="tab-panel">
+                    <div class="about-section">
+                        <h3 class="about-heading" id="ui-about-title-1">個人簡介 & 設計理念</h3>
+                        <div class="about-text" id="ui-about-desc-1"></div>
+                        
+                        <h3 class="about-heading" id="ui-about-title-2" style="margin-top: 40px;">關於個人 Logo 識別</h3>
+                        <div class="about-text" id="ui-about-desc-2"></div>
+                        
+                        <div class="meta-grid">
+                            <div class="meta-item">
+                                <span class="meta-label">設計風格</span>
+                                <span class="meta-value" id="ui-meta-style">極簡 / 現代</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">專業領域</span>
+                                <span class="meta-value" id="ui-meta-field">設計</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">合作方式</span>
+                                <span class="meta-value" id="ui-meta-contact">Email</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- LINE Modal -->
+    <div class="modal-overlay" id="line-modal">
+        <div class="modal-content">
+            <h3 class="modal-title">加入 LINE 好友</h3>
+            <img id="ui-line-qr" src="" alt="LINE QR Code" class="modal-qr" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsbD0iIzMzMyIvPjwvc3ZnPg=='">
+            <div class="modal-id-label">LINE 加入連結</div>
+            <div class="modal-id-value" id="ui-line-id">YOUR_LINE_ID</div>
+            <div class="modal-buttons">
+                <button class="btn-secondary" onclick="closeLineModal()">關閉</button>
+                <button class="btn-primary" id="copy-btn" onclick="copyLineId()">複製連結</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================
+         CORE JAVASCRIPT LOGIC
+         ================================================== -->
+    <script>
+        // ==================================================
+        // 動態星星游標特效 (Dynamic Star Cursor & Trail)
+        // ==================================================
+        (function initCustomCursor() {
+            if (window.matchMedia("(hover: none)").matches) return;
+
+            const cursor = document.createElement('div');
+            cursor.className = 'custom-cursor';
+            // 明顯的 SVG 星星圖案
+            cursor.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+            document.body.appendChild(cursor);
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                cursor.style.left = mouseX + 'px';
+                cursor.style.top = mouseY + 'px';
+
+                // 隨機產生星軌特效
+                if (Math.random() > 0.35) {
+                    createTrailStar(mouseX, mouseY);
+                }
+            });
+
+            document.addEventListener('mouseover', (e) => {
+                const t = e.target;
+                if (t.tagName === 'A' || t.tagName === 'BUTTON' || t.closest('a') || t.closest('button') || t.classList.contains('social-card')) {
+                    cursor.classList.add('hovering');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                const t = e.target;
+                if (t.tagName === 'A' || t.tagName === 'BUTTON' || t.closest('a') || t.closest('button') || t.classList.contains('social-card')) {
+                    cursor.classList.remove('hovering');
+                }
+            });
+
+            function createTrailStar(x, y) {
+                const trail = document.createElement('div');
+                trail.className = 'star-trail';
+                
+                const starChars = ['★', '✦', '✨'];
+                trail.innerHTML = starChars[Math.floor(Math.random() * starChars.length)];
+                
+                const offsetX = (Math.random() - 0.5) * 24;
+                const offsetY = (Math.random() - 0.5) * 24;
+                
+                trail.style.left = (x + offsetX) + 'px';
+                trail.style.top = (y + offsetY) + 'px';
+                
+                const size = Math.random() * 10 + 10;
+                trail.style.fontSize = size + 'px';
+
+                document.body.appendChild(trail);
+
+                setTimeout(() => {
+                    trail.remove();
+                }, 800);
+            }
+        })();
+
+        // ==================================================
+        // 網站原本的初始化邏輯
+        // ==================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('ui-brand').textContent = STUDENT_CONFIG.brand || "個人品牌入口";
+            document.getElementById('ui-logo').src = STUDENT_CONFIG.logo;
+            document.getElementById('ui-name-en').textContent = STUDENT_CONFIG.name;
+            document.getElementById('ui-name-ch').textContent = STUDENT_CONFIG.chineseName;
+            document.getElementById('ui-location').textContent = STUDENT_CONFIG.location;
+            
+            // 修改這裡：將 textContent 換成 innerHTML 並解析 \n，讓個人簡介支援換行
+            document.getElementById('ui-bio').innerHTML = STUDENT_CONFIG.bio.replace(/\n/g, '<br>');
+            
+            document.getElementById('ui-quote').textContent = STUDENT_CONFIG.quote;
+            document.getElementById('ui-email').href = `mailto:${STUDENT_CONFIG.email}`;
+            
+            bindLink('link-instagram', STUDENT_CONFIG.instagram);
+            bindLink('link-facebook', STUDENT_CONFIG.facebook);
+            bindLink('link-threads', STUDENT_CONFIG.threads);
+
+            document.getElementById('ui-line-qr').src = STUDENT_CONFIG.lineQrCode;
+            document.getElementById('ui-line-id').textContent = STUDENT_CONFIG.lineId;
+
+            document.getElementById('ui-about-title-1').textContent = STUDENT_CONFIG.aboutHeading1;
+            document.getElementById('ui-about-desc-1').innerHTML = STUDENT_CONFIG.aboutText1.replace(/\n/g, '<br>');
+            document.getElementById('ui-about-title-2').textContent = STUDENT_CONFIG.aboutHeading2;
+            document.getElementById('ui-about-desc-2').innerHTML = STUDENT_CONFIG.aboutText2.replace(/\n/g, '<br>');
+            
+            document.getElementById('ui-meta-style').textContent = STUDENT_CONFIG.metaStyle;
+            document.getElementById('ui-meta-field').textContent = STUDENT_CONFIG.metaField;
+            document.getElementById('ui-meta-contact').textContent = STUDENT_CONFIG.metaContact;
+
+            renderGuestbook();
+        });
+
+        function bindLink(elementId, url) {
+            const el = document.getElementById(elementId);
+            if (!url || url.trim() === "") {
+                el.style.display = 'none';
+            } else {
+                el.href = url;
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function openLineModal() {
+            document.getElementById('line-modal').style.display = 'flex';
+        }
+
+        function closeLineModal() {
+            document.getElementById('line-modal').style.display = 'none';
+            const copyBtn = document.getElementById('copy-btn');
+            copyBtn.textContent = '複製連結';
+            copyBtn.style.backgroundColor = 'var(--text-pri)';
+            copyBtn.style.color = '#000000';
+        }
+
+        function copyLineId() {
+            const lineId = STUDENT_CONFIG.lineId;
+            navigator.clipboard.writeText(lineId).then(() => {
+                const copyBtn = document.getElementById('copy-btn');
+                copyBtn.textContent = '已複製';
+                copyBtn.style.backgroundColor = '#4CAF50';
+                copyBtn.style.color = '#FFFFFF';
+            });
+        }
+
+        // ==================================================
+        // 留言板功能
+        // ==================================================
+        const STORAGE_KEY = 'student_portal_guestbook';
+
+        function updateCharCount() {
+            const textarea = document.getElementById('gb-message');
+            const count = textarea.value.length;
+            document.getElementById('gb-count').textContent = `${count} / 150`;
+        }
+
+        function getGuestbookData() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveGuestbookData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function renderGuestbook() {
+            const listEl = document.getElementById('gb-list');
+            const messages = getGuestbookData();
+            
+            listEl.innerHTML = '';
+            
+            if (messages.length === 0) {
+                listEl.innerHTML = '<div class="gb-empty">目前還沒有留言。</div>';
+                return;
+            }
+
+            messages.slice().reverse().forEach(msg => {
+                const item = document.createElement('div');
+                item.className = 'gb-item';
+                item.innerHTML = `
+                    <div class="gb-item-header">
+                        <span class="gb-item-name">${escapeHTML(msg.name)}</span>
+                        <span class="gb-item-date">${msg.date}</span>
+                    </div>
+                    <div class="gb-item-content">${escapeHTML(msg.content)}</div>
+                    <button class="gb-delete" onclick="deleteMessage('${msg.id}')">刪除</button>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function submitGuestbook() {
+            const nameInput = document.getElementById('gb-name');
+            const msgInput = document.getElementById('gb-message');
+            
+            const name = nameInput.value.trim();
+            const content = msgInput.value.trim();
+
+            if (!name || !content) {
+                alert('請填寫姓名與留言內容。');
+                return;
+            }
+
+            const newMessage = {
+                id: Date.now().toString(),
+                name: name,
+                content: content,
+                date: new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' })
+            };
+
+            const messages = getGuestbookData();
+            messages.push(newMessage);
+            saveGuestbookData(messages);
+
+            nameInput.value = '';
+            msgInput.value = '';
+            updateCharCount();
+            
+            renderGuestbook();
+        }
+
+        function deleteMessage(id) {
+            if(confirm('確定要刪除這則留言嗎？')) {
+                let messages = getGuestbookData();
+                messages = messages.filter(msg => msg.id !== id);
+                saveGuestbookData(messages);
+                renderGuestbook();
+            }
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+    </script>
+</body>
+</html>
